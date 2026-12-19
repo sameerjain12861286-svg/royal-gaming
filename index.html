@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROYAL GAMING</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:linear-gradient(145deg,#090d1b,#211239);color:#fff;min-height:100vh}header{text-align:center;padding:28px 16px;border-bottom:1px solid #514064;background:#ffffff09}.crown{font-size:38px}h1{margin:6px;color:#ffd76a;letter-spacing:2px}header p{color:#d1c8df;margin:6px}main{max-width:720px;margin:28px auto;padding:0 16px}.panel{background:#19182b;border:1px solid #514064;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 12px 32px #0005}h2{color:#ffd76a;margin-top:0}.controls{display:flex;gap:10px;flex-wrap:wrap}input{width:130px;padding:12px;border-radius:10px;border:1px solid #78688f;background:#0e1222;color:white;font-size:16px}.btn{padding:12px 18px;border:0;border-radius:10px;background:#e6b84f;color:#171020;font-weight:700;font-size:16px;cursor:pointer}.secondary{background:#716a83;color:#fff}#result{min-height:30px;margin:16px 0;font-size:19px;font-weight:700}.note{font-size:14px;color:#c7bfd2;line-height:1.5}footer{text-align:center;color:#aaa4ba;padding:24px;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="crown">👑</div><h1>ROYAL GAMING</h1><p>खेलें और मज़े करें — बिल्कुल मुफ्त</p></header>
+<main>
+<section class="panel"><h2>🎯 नंबर चैलेंज</h2><p>1 से 10 के बीच नंबर चुनें और अपना अनुमान जाँचें।</p><div class="controls"><input id="guess" type="number" min="1" max="10" placeholder="1–10" inputmode="numeric"><button class="btn" onclick="play()">जाँचें</button><button class="btn secondary" onclick="resetGame()">नया राउंड</button></div><div id="result" aria-live="polite"></div><p class="note">यह केवल मनोरंजन के लिए मुफ्त डेमो गेम है। इसमें पैसे जमा करना, दांव लगाना या नकद पुरस्कार शामिल नहीं हैं।</p></section>
+<section class="panel"><h2>ℹ️ हमारे बारे में</h2><p>ROYAL GAMING एक छोटा मुफ्त गेमिंग डेमो है। अभी इसमें अकाउंट, मोबाइल लॉगिन, भुगतान या कॉइन जोड़ने की सुविधा नहीं है।</p></section>
+</main>
+<footer>© 2026 ROYAL GAMING · मुफ्त मनोरंजन</footer>
+<script>
+let target=Math.floor(Math.random()*10)+1;
+function play(){let n=Number(document.getElementById('guess').value),o=document.getElementById('result');if(!Number.isInteger(n)||n<1||n>10){o.textContent='1 से 10 के बीच नंबर डालें।';return}o.textContent=n===target?'🎉 सही जवाब! बहुत खूब!':'यह सही नंबर नहीं है। फिर कोशिश करें!'}
+function resetGame(){target=Math.floor(Math.random()*10)+1;document.getElementById('guess').value='';document.getElementById('result').textContent='नया राउंड शुरू हुआ!';}
+</script>
+</body>
+</html>
